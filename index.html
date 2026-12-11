@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Business Guruji</title>
+<meta name="claude:search" content="Mobile-first real estate website for Online Business Guruji (OBG), Lucknow. Visitors search demo property listings by location, type and budget, open details, chat with a Hindi/English assistant, and send enquiries on WhatsApp. Includes a demo lead tracker. White and sky-blue design with green buttons. Similar to a property portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sticky header, search hero, filter+card grid, service strip, consultation form, floating WhatsApp + chat. */
+:root{--navy:#0b2a4a;--sky:#e8f4fd;--sky2:#cfe8f9;--green:#16a34a;--green2:#128a3e;--ink:#16324f;--muted:#5b7188;--line:#d6e6f2;--bg:#fff;--card:#fff;--warn:#b45309;color-scheme:light;
+--fd:'Baloo 2','Noto Sans',sans-serif;--fb:'Noto Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--fb)}
+h1,h2,h3{font-family:var(--fd);color:var(--navy);line-height:1.2;margin:0;text-wrap:balance}
+a{color:inherit}button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hdr{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo b{font:700 18px/1 var(--fd);color:var(--navy);display:block}.logo small{font-size:11px;color:var(--muted);display:block}
+.nav{display:none;gap:2px;flex-wrap:wrap}
+.nav a{padding:8px 10px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500}
+.nav a:hover{background:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;text-decoration:none;background:var(--green);color:#fff;min-height:44px}
+.btn:hover{background:var(--green2)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.ghost:hover{background:var(--sky)}
+.btn.sm{padding:7px 12px;min-height:36px;font-size:14px}
+.lang{background:var(--sky);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--navy);font-weight:600}
+.burger{background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;cursor:pointer;color:var(--navy);font-size:20px}
+.mnav{display:none;border-top:1px solid var(--line);background:#fff;padding:8px 16px 14px}
+.mnav.open{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mnav a{padding:10px;border-radius:8px;text-decoration:none;background:var(--sky);font-size:14px;font-weight:500}
+@media(min-width:1000px){.nav{display:flex}.burger,.mnav{display:none!important}.nav a{padding:8px 8px;font-size:13px}}
+</style>
+<header class="hdr">
+ <div class="hdr-in">
+  <a class="logo" href="#top" aria-label="Online Business Guruji">
+   <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="10" fill="#0b2a4a"/><path d="M8 21 21 9l13 12" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 20v13h16V20" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="21" cy="26" r="3" fill="#4ade80"/></svg>
+   <span><b>Online Business Guruji</b><small data-i="tag">Property | Construction | Advertising</small></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+   <a href="#top" data-i="n1">Home</a><a href="#listings" data-i="n2">Buy Property</a><a href="#sell" data-i="n3">Sell Property</a><a href="#listings" data-t="plot" data-i="n4">Residential Plots</a><a href="#listings" data-t="house" data-i="n5">Houses</a><a href="#listings" data-t="flat" data-i="n6">Flats</a><a href="#listings" data-t="villa" data-i="n7">Villas</a><a href="#listings" data-t="commercial" data-i="n8">Commercial</a><a href="#services" data-i="n9">Construction</a><a href="#about" data-i="n10">About</a><a href="#contact" data-i="n11">Contact</a>
+  </nav>
+  <button class="lang" id="langBtn" type="button" aria-label="Language">EN</button>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+ </div>
+ <div class="mnav" id="mnav">
+  <a href="#top" data-i="n1">Home</a><a href="#listings" data-i="n2">Buy Property</a><a href="#sell" data-i="n3">Sell Property</a><a href="#listings" data-t="plot" data-i="n4">Residential Plots</a><a href="#listings" data-t="house" data-i="n5">Houses</a><a href="#listings" data-t="flat" data-i="n6">Flats</a><a href="#listings" data-t="villa" data-i="n7">Villas</a><a href="#listings" data-t="commercial" data-i="n8">Commercial</a><a href="#services" data-i="n9">Construction</a><a href="#about" data-i="n10">About</a><a href="#contact" data-i="n11">Contact</a>
+ </div>
+</header>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--sky) 0%,#fff 100%);padding:28px 16px 36px}
+.wrap{max-width:1180px;margin:0 auto}
+.hero h1{font-size:clamp(28px,6vw,48px)}
+.hero p{color:var(--muted);max-width:60ch;margin:10px 0 20px}
+.sbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;grid-template-columns:1fr;box-shadow:0 6px 24px rgba(11,42,74,.07)}
+@media(min-width:760px){.sbar{grid-template-columns:1.2fr 1fr 1fr auto;align-items:end}}
+label.f{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--navy)}
+.in{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--navy)}
+.stmt{background:var(--navy);color:#e6f3ff;text-align:center;padding:14px 16px;font-weight:500}
+</style>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <h1 data-i="hero">Find Your Dream Property in Lucknow</h1>
+  <p data-i="herop">Plots, houses, flats, villas and commercial property in Lucknow, with construction and advertising support from one team.</p>
+  <form class="sbar" id="heroSearch">
+   <label class="f"><span data-i="loc">Location</span><select class="in" id="hLoc"></select></label>
+   <label class="f"><span data-i="ptype">Property type</span><select class="in" id="hType"></select></label>
+   <label class="f"><span data-i="bud">Budget</span><select class="in" id="hBud"></select></label>
+   <button class="btn" type="submit" data-i="search">Search</button>
+  </form>
+  <div class="trust"><span class="chip" data-i="c1">Hindi and English support</span><span class="chip" data-i="c2">WhatsApp enquiry</span><span class="chip" data-i="c3">Free property consultation</span></div>
+ </div>
+</section>
+<div class="stmt" data-i="stmt">Online Business Guruji – Your Trusted Partner for Property, Construction &amp; Advertising.</div>
+
+<style>
+.sec{padding:36px 16px}.sec.alt{background:var(--sky)}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}.sub{color:var(--muted);margin:0 0 18px}
+.demo{display:inline-block;background:#fff7ed;color:var(--warn);border:1px solid #fed7aa;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.lay{display:grid;gap:16px}
+@media(min-width:900px){.lay{grid-template-columns:260px 1fr}}
+.fp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{height:130px;display:grid;place-items:center}
+.card .bd{padding:12px 14px;display:grid;gap:6px;flex:1;align-content:start}
+.card h3{font-size:18px}.price{font:700 20px var(--fd);color:var(--green2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--muted)}
+.meta span{background:var(--sky);border-radius:6px;padding:2px 8px;color:var(--navy)}
+.card .act{display:flex;gap:8px;padding:0 14px 14px}.card .act .btn{flex:1}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--navy);font-size:14px}
+.tab[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+</style>
+<section class="sec" id="listings">
+ <div class="wrap">
+  <h2 data-i="lh">Properties in Lucknow</h2>
+  <p class="sub"><span class="demo" data-i="demo">Demo data</span> <span data-i="demop">These listings are samples. Replace them with your real, verified properties.</span></p>
+  <div class="tabs" id="tabs" role="group" aria-label="Type"></div>
+  <div class="lay">
+   <form class="fp" id="fp" aria-label="Filters">
+    <label class="f"><span data-i="loc">Location</span><select class="in" id="fLoc"></select></label>
+    <div class="row2">
+     <label class="f"><span data-i="min">Min (₹ lakh)</span><input class="in" id="fMin" type="number" min="0" inputmode="decimal"></label>
+     <label class="f"><span data-i="max">Max (₹ lakh)</span><input class="in" id="fMax" type="number" min="0" inputmode="decimal"></label>
+    </div>
+    <label class="f"><span data-i="size">Min area (sq ft)</span><input class="in" id="fSize" type="number" min="0" inputmode="numeric"></label>
+    <label class="chk"><input type="checkbox" id="fReady"> <span data-i="ready">Ready to move</span></label>
+    <div id="verFilters" hidden>
+     <label class="chk"><input type="checkbox" id="fLda"> <span>LDA approved</span></label>
+     <label class="chk"><input type="checkbox" id="fRera"> <span>RERA registered</span></label>
+    </div>
+    <label class="f"><span data-i="sort">Sort by</span><select class="in" id="fSort"><option value="new" data-i="s1">Latest</option><option value="lo" data-i="s2">Lowest price</option><option value="hi" data-i="s3">Highest price</option><option value="pop" data-i="s4">Most popular</option></select></label>
+    <button class="btn ghost" type="button" id="fReset" data-i="reset">Clear filters</button>
+   </form>
+   <div><div class="sub" id="count" aria-live="polite"></div><div class="grid" id="grid"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.svc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font-size:19px;margin-bottom:6px}.box p{margin:0;color:var(--muted);font-size:15px}
+</style>
+<section class="sec alt" id="services">
+ <div class="wrap">
+  <h2 data-i="sh">Property, Construction and Advertising</h2>
+  <p class="sub" data-i="shp">Three services, one team, one WhatsApp number.</p>
+  <div class="svc">
+   <div class="box"><h3 data-i="s_a">Property buying and selling</h3><p data-i="s_ap">Plots, houses, flats, villas and commercial property in Lucknow. Site visits arranged on request.</p></div>
+   <div class="box"><h3 data-i="s_b">Construction services</h3><p data-i="s_bp">House and building construction. Share your plot size and budget for a rough estimate discussion.</p></div>
+   <div class="box"><h3 data-i="s_c">Advertising</h3><p data-i="s_cp">Property promotion on Facebook, Instagram, YouTube and WhatsApp for builders, dealers and owners.</p></div>
+   <div class="box"><h3 data-i="s_d">Why choose OBG?</h3><p data-i="s_dp">Local focus on Lucknow, Hindi-first support, and documents shared before you decide.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="sell">
+ <div class="wrap">
+  <h2 data-i="selh">Sell your property</h2>
+  <p class="sub" data-i="selp">Tell us about your property and we will call you back.</p>
+  <button class="btn" type="button" id="sellBtn" data-i="selb">Request a callback</button>
+ </div>
+</section>
+
+<style>
+.two{display:grid;gap:20px}@media(min-width:860px){.two{grid-template-columns:1fr 1fr}}
+.form{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.note{font-size:13px;color:var(--muted)}
+.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+<section class="sec alt" id="contact">
+ <div class="wrap two">
+  <div>
+   <h2 data-i="ch">Free property consultation</h2>
+   <p class="sub" data-i="chp">Fill the form. Your enquiry opens on WhatsApp so our team can reply directly.</p>
+   <p><strong>WhatsApp / Call:</strong> <a href="https://wa.me/918318807084">8318807084</a></p>
+   <p><strong>Email:</strong> <a href="mailto:OnlineBusinessGuruji@gmail.com">OnlineBusinessGuruji@gmail.com</a></p>
+   <p class="note" data-i="addr">Lucknow, Uttar Pradesh. Add your office address here.</p>
+   <p><a class="btn ghost" target="_blank" rel="noopener" href="https://youtube.com/@onlinebusinessguruji">▶ YouTube</a> <a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.facebook.com/OnlineBusinessGuruji">Facebook</a> <a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.instagram.com/onlinebusinessgurujii/">Instagram</a></p>
+  </div>
+  <form class="form" id="enq">
+   <label class="f"><span data-i="name">Name</span><input class="in" id="eName" required autocomplete="name"></label>
+   <label class="f"><span data-i="mob">Mobile number</span><input class="in" id="eMob" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10 digits"></label>
+   <div class="row2">
+    <label class="f"><span data-i="loc">Location</span><select class="in" id="eLoc"></select></label>
+    <label class="f"><span data-i="ptype">Property type</span><select class="in" id="eType"></select></label>
+   </div>
+   <label class="f"><span data-i="bud2">Budget (₹ lakh)</span><input class="in" id="eBud" inputmode="decimal" placeholder="e.g. 20-30"></label>
+   <label class="f"><span data-i="purp">Purpose</span><select class="in" id="ePurp"><option value="Personal use" data-i="pp1">Personal use</option><option value="Investment" data-i="pp2">Investment</option></select></label>
+   <label class="chk"><input type="checkbox" id="eConsent" required> <span data-i="consent">I agree to be contacted on WhatsApp and phone about my enquiry.</span></label>
+   <button class="btn" type="submit" data-i="send">Send on WhatsApp</button>
+   <div class="ok" id="eOk" hidden></div>
+  </form>
+ </div>
+</section>
+
+<section class="sec" id="about">
+ <div class="wrap">
+  <h2 data-i="ah">About Online Business Guruji</h2>
+  <p class="sub" style="max-width:68ch" data-i="ap">Online Business Guruji (OBG) helps families and investors in Lucknow buy and sell property, build homes, and promote real estate online. Customer reviews will be added here only from real customers, with their permission.</p>
+ </div>
+</section>
+</main>
+
+<style>
+.ftr{background:var(--navy);color:#cfe3f6;padding:28px 16px 90px}
+.ftr .wrap{display:grid;gap:14px}.ftr a{color:#fff}
+.ftr small{color:#9db8d2}
+.link{background:none;border:0;color:#9db8d2;text-decoration:underline;cursor:pointer;padding:0}
+</style>
+<footer class="ftr">
+ <div class="wrap">
+  <strong style="color:#fff;font:700 20px var(--fd)">Online Business Guruji (OBG)</strong>
+  <div data-i="stmt">Online Business Guruji – Your Trusted Partner for Property, Construction &amp; Advertising.</div>
+  <div>WhatsApp: <a href="https://wa.me/918318807084">8318807084</a> · onlinebusinessguruji.com</div>
+  <small data-i="legal">LDA and RERA status is shown only after documents are verified. Prices and availability can change; confirm with our team.</small>
+  <div><a href="https://youtube.com/@onlinebusinessguruji" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.facebook.com/OnlineBusinessGuruji" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/onlinebusinessgurujii/" target="_blank" rel="noopener">Instagram @onlinebusinessgurujii</a> · Email: OnlineBusinessGuruji@gmail.com</div>
+  <div><button class="link" id="crmOpen" type="button">Lead tracker (demo)</button></div>
+ </div>
+</footer>
+
+<style>
+.fab{position:fixed;right:14px;bottom:14px;z-index:40;display:grid;gap:10px;justify-items:end}
+.fab .wa{background:#25d366;color:#053b1a;border-radius:999px;padding:12px 16px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;gap:8px;align-items:center;min-height:48px}
+.fab .cb{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2);min-height:48px}
+.chat{position:fixed;z-index:50;right:10px;bottom:10px;left:10px;max-width:400px;margin-left:auto;height:min(560px,80%);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+.ch-h{background:var(--navy);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.ch-h button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;min-width:36px;min-height:36px}
+.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--sky)}
+.m{max-width:88%;padding:8px 12px;border-radius:12px;font-size:14.5px;white-space:pre-wrap}
+.m.b{background:#fff;border:1px solid var(--line);align-self:flex-start}.m.u{background:var(--green);color:#fff;align-self:flex-end}
+.mini{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;align-self:stretch;font-size:14px;display:grid;gap:4px}
+.cf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.cf input{flex:1}
+.qr{display:flex;flex-wrap:wrap;gap:6px}.qr button{border:1px solid var(--green);color:var(--green2);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+</style>
+<div class="fab">
+ <a class="wa" id="waFab" href="https://wa.me/918318807084" target="_blank" rel="noopener">WhatsApp</a>
+ <button class="cb" id="chatOpen" type="button" data-i="chatb">OBG Property Assistant</button>
+</div>
+<section class="chat" id="chat" aria-label="OBG Property Assistant">
+ <div class="ch-h"><strong>OBG Property Assistant <span class="demo" style="margin-left:6px">Demo</span></strong><button id="chatClose" type="button" aria-label="Close">×</button></div>
+ <div class="msgs" id="msgs" aria-live="polite"></div>
+ <form class="cf" id="cf"><input class="in" id="ci" autocomplete="off" aria-label="Message" placeholder="Type here"><button class="btn sm" type="submit">➤</button></form>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;z-index:60;background:rgba(11,42,74,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+.ov.open{display:flex}
+.pn{background:#fff;border-radius:16px;max-width:760px;width:100%;margin:auto;padding:18px;display:grid;gap:12px}
+.pn-h{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.x{background:var(--sky);border:0;border-radius:8px;min-width:40px;min-height:40px;font-size:20px;cursor:pointer;color:var(--navy)}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0}.dl div{border-bottom:1px solid var(--line);padding:4px 0}
+.dl dt{font-size:12px;color:var(--muted)}.dl dd{margin:0;font-weight:500}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.stat{background:var(--sky);border-radius:10px;padding:10px}.stat b{font:700 22px var(--fd);display:block;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+</style>
+<div class="ov" id="detailOv" role="dialog" aria-modal="true" aria-label="Property details"><div class="pn" id="detail"></div></div>
+<div class="ov" id="crmOv" role="dialog" aria-modal="true" aria-label="Lead tracker">
+ <div class="pn" style="max-width:980px">
+  <div class="pn-h"><div><h2>Lead tracker <span class="demo">Demo</span></h2><p class="note">Leads are stored only in this browser. This is a preview of the CRM, not a secure admin panel. A real CRM needs a login and a database on your hosting.</p></div><button class="x" id="crmClose" type="button" aria-label="Close">×</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="tw"><table><thead><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Wants</th><th>Budget</th><th>Source</th><th>Status</th><th>Follow-up</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" id="csvBtn" type="button">Show CSV to copy</button><button class="btn ghost sm" id="clrBtn" type="button">Delete all demo leads</button></div>
+  <textarea class="in" id="csvOut" rows="5" hidden readonly aria-label="CSV"></textarea>
+ </div>
+</div>
+
+<script>
+(function(){
+var WA="918318807084";
+var L={
+hi:{tag:"प्रॉपर्टी | कंस्ट्रक्शन | एडवर्टाइज़िंग",n1:"होम",n2:"प्रॉपर्टी खरीदें",n3:"प्रॉपर्टी बेचें",n4:"रेज़िडेंशियल प्लॉट",n5:"मकान",n6:"फ्लैट",n7:"विला",n8:"कमर्शियल",n9:"कंस्ट्रक्शन",n10:"हमारे बारे में",n11:"संपर्क",
+hero:"लखनऊ में पाएं अपनी ड्रीम प्रॉपर्टी",herop:"लखनऊ में प्लॉट, मकान, फ्लैट, विला और कमर्शियल प्रॉपर्टी। कंस्ट्रक्शन और एडवर्टाइज़िंग की सुविधा भी एक ही टीम से।",
+loc:"इलाका",ptype:"प्रॉपर्टी का प्रकार",bud:"बजट",search:"खोजें",c1:"हिंदी और अंग्रेज़ी सपोर्ट",c2:"WhatsApp पर पूछताछ",c3:"मुफ्त प्रॉपर्टी सलाह",
+stmt:"Online Business Guruji – Your Trusted Partner for Property, Construction & Advertising.",lh:"लखनऊ की प्रॉपर्टी",demo:"डेमो डेटा",demop:"ये सैंपल लिस्टिंग हैं। इन्हें अपनी असली, जाँची हुई प्रॉपर्टी से बदलें।",
+min:"न्यूनतम (₹ लाख)",max:"अधिकतम (₹ लाख)",size:"न्यूनतम क्षेत्रफल (sq ft)",ready:"तुरंत रहने लायक",sort:"क्रम",s1:"नई पहले",s2:"कम कीमत",s3:"ज़्यादा कीमत",s4:"सबसे लोकप्रिय",reset:"फ़िल्टर हटाएं",
+sh:"प्रॉपर्टी, कंस्ट्रक्शन और एडवर्टाइज़िंग",shp:"तीन सेवाएं, एक टीम, एक WhatsApp नंबर।",s_a:"प्रॉपर्टी खरीद-बिक्री",s_ap:"लखनऊ में प्लॉट, मकान, फ्लैट, विला और कमर्शियल प्रॉपर्टी। मांगने पर साइट विज़िट।",s_b:"कंस्ट्रक्शन सेवाएं",s_bp:"मकान और बिल्डिंग निर्माण। प्लॉट साइज़ और बजट बताएं, अनुमान पर बात करेंगे।",s_c:"एडवर्टाइज़िंग",s_cp:"बिल्डर, डीलर और मालिकों के लिए Facebook, Instagram, YouTube और WhatsApp पर प्रचार।",s_d:"OBG क्यों चुनें?",s_dp:"लखनऊ पर फोकस, हिंदी में सपोर्ट, और फैसले से पहले दस्तावेज़ साझा।",
+selh:"अपनी प्रॉपर्टी बेचें",selp:"अपनी प्रॉपर्टी की जानकारी दें, हम आपको कॉल करेंगे।",selb:"कॉलबैक मांगें",
+ch:"मुफ्त प्रॉपर्टी सलाह",chp:"फॉर्म भरें। आपकी पूछताछ WhatsApp पर खुलेगी ताकि हमारी टीम सीधे जवाब दे सके।",addr:"लखनऊ, उत्तर प्रदेश। यहाँ अपने ऑफिस का पता जोड़ें।",video:"आपका YouTube चैनल लिंक जुड़ने पर प्रॉपर्टी वीडियो यहाँ दिखेंगे।",
+name:"नाम",mob:"मोबाइल नंबर",bud2:"बजट (₹ लाख)",purp:"उद्देश्य",pp1:"खुद के उपयोग के लिए",pp2:"निवेश",consent:"मैं अपनी पूछताछ के बारे में WhatsApp और फोन पर संपर्क के लिए सहमत हूँ।",send:"WhatsApp पर भेजें",
+ah:"Online Business Guruji के बारे में",ap:"Online Business Guruji (OBG) लखनऊ में परिवारों और निवेशकों को प्रॉपर्टी खरीदने-बेचने, घर बनवाने और ऑनलाइन प्रचार में मदद करता है। ग्राहक समीक्षाएं यहाँ केवल असली ग्राहकों की अनुमति से जोड़ी जाएंगी।",
+legal:"LDA और RERA की स्थिति दस्तावेज़ जाँचने के बाद ही दिखाई जाती है। कीमत और उपलब्धता बदल सकती है, कृपया हमारी टीम से पुष्टि करें।",chatb:"OBG प्रॉपर्टी असिस्टेंट"},
+en:{tag:"Property | Construction | Advertising",n1:"Home",n2:"Buy Property",n3:"Sell Property",n4:"Residential Plots",n5:"Houses",n6:"Flats",n7:"Villas",n8:"Commercial",n9:"Construction",n10:"About",n11:"Contact",
+hero:"Find Your Dream Property in Lucknow",herop:"Plots, houses, flats, villas and commercial property in Lucknow, with construction and advertising support from one team.",
+loc:"Location",ptype:"Property type",bud:"Budget",search:"Search",c1:"Hindi and English support",c2:"WhatsApp enquiry",c3:"Free property consultation",
+stmt:"Online Business Guruji – Your Trusted Partner for Property, Construction & Advertising.",lh:"Properties in Lucknow",demo:"Demo data",demop:"These listings are samples. Replace them with your real, verified properties.",
+min:"Min (₹ lakh)",max:"Max (₹ lakh)",size:"Min area (sq ft)",ready:"Ready to move",sort:"Sort by",s1:"Latest",s2:"Lowest price",s3:"Highest price",s4:"Most popular",reset:"Clear filters",
+sh:"Property, Construction and Advertising",shp:"Three services, one team, one WhatsApp number.",s_a:"Property buying and selling",s_ap:"Plots, houses, flats, villas and commercial property in Lucknow. Site visits arranged on request.",s_b:"Construction services",s_bp:"House and building construction. Share your plot size and budget for a rough estimate discussion.",s_c:"Advertising",s_cp:"Property promotion on Facebook, Instagram, YouTube and WhatsApp for builders, dealers and owners.",s_d:"Why choose OBG?",s_dp:"Local focus on Lucknow, Hindi-first support, and documents shared before you decide.",
+selh:"Sell your property",selp:"Tell us about your property and we will call you back.",selb:"Request a callback",
+ch:"Free property consultation",chp:"Fill the form. Your enquiry opens on WhatsApp so our team can reply directly.",addr:"Lucknow, Uttar Pradesh. Add your office address here.",video:"YouTube property videos will appear here once you add your channel link.",
+name:"Name",mob:"Mobile number",bud2:"Budget (₹ lakh)",purp:"Purpose",pp1:"Personal use",pp2:"Investment",consent:"I agree to be contacted on WhatsApp and phone about my enquiry.",send:"Send on WhatsApp",
+ah:"About Online Business Guruji",ap:"Online Business Guruji (OBG) helps families and investors in Lucknow buy and sell property, build homes, and promote real estate online. Customer reviews will be added here only from real customers, with their permission.",
+legal:"LDA and RERA status is shown only after documents are verified. Prices and availability can change; confirm with our team.",chatb:"OBG Property Assistant"}};
+var lang="hi";
+try{lang=localStorage.getItem("obg_lang")||"hi"}catch(e){}
+function T(k){return (L[lang]&&L[lang][k])||L.en[k]||k}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(function(n){n.textContent=T(n.getAttribute("data-i"))});document.getElementById("langBtn").textContent=lang==="hi"?"EN":"हिं";fillSelects();render()}
+
+var TYPES=[["","All","सभी"],["plot","Plot","प्लॉट"],["house","House","मकान"],["flat","Flat","फ्लैट"],["villa","Villa","विला"],["commercial","Commercial","कमर्शियल"]];
+var LOCS=["Gomti Nagar Extension","Sultanpur Road","Jankipuram","Chinhat","Faizabad Road","Hazratganj","Kanpur Road","Amar Shaheed Path","Outer Ring Road (Kisan Path)"];
+var BUDS=[["","Any","कोई भी",0,1e9],["u20","Under ₹20 lakh","₹20 लाख तक",0,20],["20-50","₹20-50 lakh","₹20-50 लाख",20,50],["50-100","₹50 lakh - 1 crore","₹50 लाख - 1 करोड़",50,100],["o100","Above ₹1 crore","₹1 करोड़ से ऊपर",100,1e9]];
+/* Demo data. verified:false means no LDA/RERA badge is shown. price in lakh. */
+var P=[
+{id:"OBG-D001",name:"Plot near Gomti Nagar Extension",proj:"Demo Project A",type:"plot",loc:LOCS[0],area:1200,price:26,road:"30 ft",face:"East",ready:false,pop:90,age:1,desc:"Residential plot on a 30 ft road. Demo listing."},
+{id:"OBG-D002",name:"Plot on Sultanpur Road",proj:"Demo Project B",type:"plot",loc:LOCS[1],area:1500,price:18,road:"24 ft",face:"North",ready:false,pop:60,age:2,desc:"Corner plot, good for a family home. Demo listing."},
+{id:"OBG-D003",name:"3 BHK House, Jankipuram",proj:"Independent house",type:"house",loc:LOCS[2],area:1800,price:68,road:"40 ft",face:"West",ready:true,pop:75,age:3,desc:"Ready house with parking and a small garden. Demo listing."},
+{id:"OBG-D004",name:"3 BHK Flat, Chinhat",proj:"Demo Apartments",type:"flat",loc:LOCS[3],area:1450,price:52,road:"60 ft",face:"South",ready:true,pop:70,age:4,desc:"Gated society flat with lift and power backup. Demo listing."},
+{id:"OBG-D005",name:"4 BHK Villa, Faizabad Road",proj:"Demo Villas",type:"villa",loc:LOCS[4],area:2800,price:165,road:"60 ft",face:"East",ready:true,pop:85,age:5,desc:"Villa in a gated township. Demo listing."},
+{id:"OBG-D006",name:"Shop near Hazratganj",proj:"Commercial block",type:"commercial",loc:LOCS[5],area:450,price:120,road:"50 ft",face:"North",ready:true,pop:95,age:6,desc:"Ground-floor shop on a busy road. Demo listing."},
+{id:"OBG-D007",name:"Plot on Kanpur Road",proj:"Demo Project C",type:"plot",loc:LOCS[6],area:1000,price:14.5,road:"20 ft",face:"East",ready:false,pop:55,age:7,desc:"Budget plot, approachable from the main road. Demo listing."},
+{id:"OBG-D009",name:"Plot on Outer Ring Road, Kisan Path",proj:"Demo Project E",type:"plot",loc:LOCS[8],area:1500,price:35,road:"40 ft",face:"East",ready:false,pop:72,age:0,desc:"Residential plot near Kisan Path and the Outer Ring Road. Demo listing."},
+{id:"OBG-D008",name:"Plot on Amar Shaheed Path",proj:"Demo Project D",type:"plot",loc:LOCS[7],area:2000,price:48,road:"40 ft",face:"North",ready:false,pop:80,age:8,desc:"Large plot for a spacious home. Demo listing."}];
+var COL={plot:["#bfe3f7","#7fc4ea"],house:["#d5f0dc","#8fd5a3"],flat:["#dbe7fb","#9bb8ee"],villa:["#fde9c9","#f2c27a"],commercial:["#e3dcf7","#b7a6ea"]};
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(l){return l>=100?"₹"+(l/100).toFixed(2).replace(/\.?0+$/,"")+" Cr":"₹"+l+" lakh"}
+function tname(t){var r=TYPES.filter(function(x){return x[0]===t})[0];return r?(lang==="hi"?r[2]:r[1]):t}
+function art(t){var c=COL[t]||COL.plot,g;
+ if(t==="plot")g='<path d="M20 60h120l-14-26H34z" fill="#fff" opacity=".7"/><path d="M34 34l92 0" stroke="#0b2a4a" stroke-width="2" stroke-dasharray="5 4"/>';
+ else if(t==="flat"||t==="commercial")g='<rect x="48" y="14" width="64" height="48" rx="3" fill="#fff" opacity=".85"/><path d="M60 26h10M80 26h10M100 26h4M60 40h10M80 40h10M100 40h4" stroke="#0b2a4a" stroke-width="4"/>';
+ else g='<path d="M40 36 80 12l40 24v26H40z" fill="#fff" opacity=".85"/><rect x="70" y="40" width="20" height="22" fill="#0b2a4a" opacity=".75"/>';
+ return '<svg width="160" height="76" viewBox="0 0 160 76" aria-hidden="true">'+g+'</svg>'}
+function waLink(txt){return "https://wa.me/"+WA+"?text="+encodeURIComponent(txt)}
+
+/* selects */
+function opts(sel,arr,keep){var v=sel.value;sel.innerHTML=arr.map(function(a){return '<option value="'+esc(a[0])+'">'+esc(a[1])+'</option>'}).join("");if(keep)sel.value=v}
+function fillSelects(){
+ var lo=[["",lang==="hi"?"सभी इलाके":"All areas"]].concat(LOCS.map(function(x){return [x,x]}));
+ var ty=TYPES.map(function(t){return [t[0],lang==="hi"?t[2]:t[1]]});
+ var bu=BUDS.map(function(b){return [b[0],lang==="hi"?b[2]:b[1]]});
+ opts(hLoc,lo,1);opts(fLoc,lo,1);opts(eLoc,lo.slice(1),1);opts(hType,ty,1);opts(eType,ty.slice(1),1);opts(hBud,bu,1);
+ tabs.innerHTML=ty.map(function(t){return '<button type="button" class="tab" data-t="'+t[0]+'" aria-pressed="'+(state.t===t[0])+'">'+esc(t[1])+'</button>'}).join("")}
+var $=function(i){return document.getElementById(i)};
+var hLoc=$("hLoc"),hType=$("hType"),hBud=$("hBud"),fLoc=$("fLoc"),eLoc=$("eLoc"),eType=$("eType"),tabs=$("tabs");
+var state={t:""};
+
+function filtered(){
+ var mn=parseFloat($("fMin").value),mx=parseFloat($("fMax").value),sz=parseFloat($("fSize").value),lc=fLoc.value;
+ var r=P.filter(function(p){
+  if(state.t&&p.type!==state.t)return false;if(lc&&p.loc!==lc)return false;
+  if(!isNaN(mn)&&p.price<mn)return false;if(!isNaN(mx)&&p.price>mx)return false;
+  if(!isNaN(sz)&&p.area<sz)return false;if($("fReady").checked&&!p.ready)return false;
+  if($("fLda").checked&&!p.lda)return false;if($("fRera").checked&&!p.rera)return false;return true});
+ var s=$("fSort").value;
+ r.sort(function(a,b){return s==="lo"?a.price-b.price:s==="hi"?b.price-a.price:s==="pop"?b.pop-a.pop:a.age-b.age});return r}
+function render(){
+ $("verFilters").hidden=!P.some(function(p){return p.lda||p.rera});
+ var r=filtered();$("count").textContent=r.length+(lang==="hi"?" प्रॉपर्टी मिलीं":" properties found");
+ $("grid").innerHTML=r.length?r.map(function(p,i){var c=COL[p.type];
+  return '<article class="card"><div class="img" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+art(p.type)+'</div><div class="bd"><span class="demo" style="justify-self:start">'+esc(T("demo"))+'</span><h3>'+esc(p.name)+'</h3><div class="price">'+fmt(p.price)+'</div><div class="meta"><span>'+esc(tname(p.type))+'</span><span>'+p.area+' sq ft</span><span>₹'+Math.round(p.price*1e5/p.area).toLocaleString("en-IN")+'/sq ft</span></div><div class="note">'+esc(p.loc)+', Lucknow</div></div><div class="act"><button class="btn ghost sm" data-d="'+p.id+'" type="button">'+(lang==="hi"?"विवरण":"Details")+'</button><a class="btn sm" target="_blank" rel="noopener" href="'+waLink("Namaste, I am interested in "+p.id+" - "+p.name+" ("+fmt(p.price)+"). Please share details.")+'">WhatsApp</a></div></article>'}).join(""):'<div class="empty">'+(lang==="hi"?"इन फ़िल्टर से कोई प्रॉपर्टी नहीं मिली। फ़िल्टर बदलें या WhatsApp पर अपनी ज़रूरत बताएं।":"No property matches these filters. Change the filters or tell us your need on WhatsApp.")+'</div>'}
+
+/* events */
+$("burger").onclick=function(){var o=$("mnav").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+document.addEventListener("click",function(e){
+ var a=e.target.closest("a[data-t]");if(a){state.t=a.getAttribute("data-t");fillSelects();render();$("mnav").classList.remove("open")}
+ else if(e.target.closest(".mnav a"))$("mnav").classList.remove("open");
+ var t=e.target.closest(".tab");if(t){state.t=t.getAttribute("data-t");fillSelects();render()}
+ var d=e.target.closest("[data-d]");if(d)openDetail(d.getAttribute("data-d"));
+ if(e.target.classList&&e.target.classList.contains("ov"))e.target.classList.remove("open")});
+$("langBtn").onclick=function(){lang=lang==="hi"?"en":"hi";try{localStorage.setItem("obg_lang",lang)}catch(e){}applyLang()};
+["fLoc","fMin","fMax","fSize","fReady","fLda","fRera","fSort"].forEach(function(i){$(i).addEventListener("input",render)});
+$("fReset").onclick=function(){$("fp").reset();state.t="";fillSelects();render()};
+$("heroSearch").onsubmit=function(e){e.preventDefault();state.t=hType.value;fLoc.value=hLoc.value;var b=BUDS.filter(function(x){return x[0]===hBud.value})[0]||BUDS[0];$("fMin").value=b[3]||"";$("fMax").value=b[4]<1e9?b[4]:"";fillSelects();render();$("listings").scrollIntoView()};
+$("sellBtn").onclick=function(){window.open(waLink("Namaste, I want to sell my property in Lucknow. Please call me back."),"_blank","noopener")||0;$("contact").scrollIntoView()};
+
+/* details */
+function openDetail(id){var p=P.filter(function(x){return x.id===id})[0];if(!p)return;var c=COL[p.type];
+ var rows=[["Property ID",p.id],["Project",p.proj],["Category",tname(p.type)],["Location",p.loc+", Lucknow"],["Area",p.area+" sq ft"],["Price",fmt(p.price)],["Price per sq ft","₹"+Math.round(p.price*1e5/p.area).toLocaleString("en-IN")],["Road width",p.road],["Facing",p.face],["Ready to move",p.ready?"Yes":"No"],["LDA approval",p.lda?"Verified":"Not verified yet"],["RERA registration",p.rera?"Verified":"Not verified yet"],["Bank loan","Ask our team"],["Availability","Ask our team"]];
+ var txt="Namaste, I am interested in "+p.id+" - "+p.name+". Please share details, location and brochure.";
+ $("detail").innerHTML='<div class="pn-h"><div><span class="demo">'+esc(T("demo"))+'</span><h2>'+esc(p.name)+'</h2></div><button class="x" type="button" id="dx" aria-label="Close">×</button></div><div class="card"><div class="img" style="height:150px;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+art(p.type)+'</div></div><p>'+esc(p.desc)+'</p><dl class="dl">'+rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join("")+'</dl><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" target="_blank" rel="noopener" href="'+waLink(txt)+'">WhatsApp enquiry</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+encodeURIComponent(p.loc+" Lucknow")+'">Google Maps</a><a class="btn ghost" target="_blank" rel="noopener" href="'+waLink("Check this property: "+p.id+" "+p.name)+'">Share</a></div><p class="note">Google Maps shows the locality only. Add exact project locations for real listings.</p>';
+ $("detailOv").classList.add("open");$("dx").onclick=function(){$("detailOv").classList.remove("open")};
+ saveLead({name:"(viewed details)",mobile:"",want:p.id,budget:"",source:"Website view",status:"New Lead",skip:true})}
+
+/* CRM (local demo) */
+var STAT=["New Lead","Contact Pending","Contacted","Interested","Site Visit Scheduled","Site Visit Completed","Negotiation","Booking","Converted","Not Interested"];
+function getLeads(){try{return JSON.parse(localStorage.getItem("obg_leads")||"[]")}catch(e){return[]}}
+function putLeads(a){try{localStorage.setItem("obg_leads",JSON.stringify(a))}catch(e){}}
+function saveLead(l){if(l.skip)return null;var a=getLeads(),dup=null;
+ a.forEach(function(x){if(l.mobile&&x.mobile===l.mobile)dup=x});
+ if(dup){dup.note=(dup.note||"")+" | Repeat enquiry "+new Date().toLocaleDateString("en-IN");putLeads(a);return "dup"}
+ var f=new Date(Date.now()+864e5).toISOString().slice(0,10);
+ a.unshift({date:new Date().toISOString().slice(0,10),name:l.name,mobile:l.mobile,want:l.want,budget:l.budget,source:l.source,status:"New Lead",follow:f,purpose:l.purpose||""});putLeads(a);return "new"}
+function renderCrm(){var a=getLeads(),t=new Date().toISOString().slice(0,10);
+ var c=function(s){return a.filter(function(x){return x.status===s}).length};
+ $("stats").innerHTML=[["Total leads",a.length],["Today",a.filter(function(x){return x.date===t}).length],["Interested",c("Interested")],["Site visits",c("Site Visit Scheduled")+c("Site Visit Completed")],["Converted",c("Converted")],["Follow-up due",a.filter(function(x){return x.follow&&x.follow<=t&&x.status!=="Converted"&&x.status!=="Not Interested"}).length]].map(function(s){return '<div class="stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join("");
+ $("leadRows").innerHTML=a.length?a.map(function(x,i){return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.mobile)+'</td><td>'+esc(x.want)+'</td><td>'+esc(x.budget)+'</td><td>'+esc(x.source)+'</td><td><select class="in" data-s="'+i+'" aria-label="Status">'+STAT.map(function(s){return '<option'+(s===x.status?" selected":"")+'>'+s+'</option>'}).join("")+'</select></td><td><input class="in" type="date" data-f="'+i+'" value="'+esc(x.follow||"")+'" aria-label="Follow-up date"></td></tr>'}).join(""):'<tr><td colspan="8" class="note">No leads yet. Submit the consultation form or chat with the assistant to create one.</td></tr>'}
+$("crmOpen").onclick=function(){renderCrm();$("crmOv").classList.add("open")};
+$("crmClose").onclick=function(){$("crmOv").classList.remove("open")};
+$("leadRows").addEventListener("change",function(e){var a=getLeads(),s=e.target.getAttribute("data-s"),f=e.target.getAttribute("data-f");if(s!==null)a[+s].status=e.target.value;if(f!==null)a[+f].follow=e.target.value;putLeads(a);renderCrm()});
+$("clrBtn").onclick=function(){putLeads([]);renderCrm()};
+$("csvBtn").onclick=function(){var a=getLeads(),h=["date","name","mobile","want","budget","source","status","follow"];$("csvOut").value=[h.join(",")].concat(a.map(function(x){return h.map(function(k){return '"'+String(x[k]||"").replace(/"/g,'""')+'"'}).join(",")})).join("\n");$("csvOut").hidden=false;$("csvOut").select()};
+
+/* enquiry form */
+$("enq").onsubmit=function(e){e.preventDefault();
+ var n=$("eName").value.trim(),m=$("eMob").value.trim();if(!/^[6-9]\d{9}$/.test(m)){$("eMob").setCustomValidity("10-digit Indian mobile number");$("eMob").reportValidity();return}$("eMob").setCustomValidity("");
+ var want=tname(eType.value)+" in "+eLoc.value,r=saveLead({name:n,mobile:m,want:want,budget:$("eBud").value,source:"Website form",purpose:$("ePurp").value});
+ var msg="Namaste, I am "+n+" ("+m+"). I am looking for a "+want+", Lucknow. Budget: ₹"+($("eBud").value||"not decided")+" lakh. Purpose: "+$("ePurp").value+".";
+ var ok=$("eOk");ok.hidden=false;ok.textContent="";
+ ok.appendChild(document.createTextNode((r==="dup"?"This mobile number already exists in the tracker; we added a note. ":"Enquiry saved in the demo tracker. ")));
+ var a=document.createElement("a");a.href=waLink(msg);a.target="_blank";a.rel="noopener";a.className="btn sm";a.textContent="Open WhatsApp to send";ok.appendChild(a)};
+
+/* chatbot: rule-based demo, answers only from listing data */
+var bot={step:0,loc:"",min:0,max:1e9,type:"",bl:""};
+function say(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;$("msgs").appendChild(d);$("msgs").scrollTop=1e9;return d}
+function qr(list){var d=document.createElement("div");d.className="qr";list.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x;b.onclick=function(){d.remove();handle(x)};d.appendChild(b)});$("msgs").appendChild(d);$("msgs").scrollTop=1e9}
+function startBot(){if($("msgs").childElementCount)return;bot={step:1,loc:"",min:0,max:1e9,type:"",bl:""};
+ say("Namaste! Online Business Guruji mein aapka swagat hai. Main demo assistant hoon. Aap kya karna chahte hain?","b");qr(["Buy","Sell","Invest","Construction"])}
+function parseLoc(s){s=s.toLowerCase();var map={gomti:LOCS[0],sultanpur:LOCS[1],janki:LOCS[2],chinhat:LOCS[3],faizabad:LOCS[4],hazrat:LOCS[5],kanpur:LOCS[6],shaheed:LOCS[7],kisan:LOCS[8],ring:LOCS[8]};for(var k in map)if(s.indexOf(k)>-1)return map[k];return ""}
+function parseType(s){s=s.toLowerCase();if(/plot|zameen|jamin|प्लॉट/.test(s))return "plot";if(/villa|विला/.test(s))return "villa";if(/flat|apartment|फ्लैट/.test(s))return "flat";if(/shop|dukan|commercial|office|दुकान/.test(s))return "commercial";if(/house|ghar|makan|मकान|घर/.test(s))return "house";return ""}
+function parseBud(s){var n=(s.replace(/,/g,"").match(/\d+(\.\d+)?/g)||[]).map(parseFloat);if(!n.length)return null;var u=/crore|cr|करोड़/i.test(s)?100:1;n=n.map(function(x){return x*u});return n.length>1?[Math.min(n[0],n[1]),Math.max(n[0],n[1])]:[0,n[0]]}
+function showMatches(){var r=P.filter(function(p){return(!bot.loc||p.loc===bot.loc)&&(!bot.type||p.type===bot.type)&&p.price>=bot.min&&p.price<=bot.max}).slice(0,3);
+ if(!r.length){say("Is location aur budget mein mere paas abhi koi property nahi hai. Main aapko hamari team se connect kar sakta hoon, WhatsApp par.","b")}
+ else{say("Aapke hisab se ye (demo) properties hain:","b");r.forEach(function(p){var d=document.createElement("div");d.className="mini";d.innerHTML="<b>"+esc(p.name)+"</b><span>"+fmt(p.price)+" · "+p.area+" sq ft · "+esc(p.loc)+"</span>";var a=document.createElement("a");a.className="btn sm";a.target="_blank";a.rel="noopener";a.href=waLink("Namaste, I am interested in "+p.id+" - "+p.name);a.textContent="WhatsApp enquiry";d.appendChild(a);$("msgs").appendChild(d)})}
+ bot.step=5;say("Kya aap site visit ya callback chahte hain? Apna naam aur 10 digit mobile number likhein (jaise: Amit 9876543210).","b");$("msgs").scrollTop=1e9}
+function handle(t){say(t,"u");var s=bot.step;
+ if(/human|agent|insaan|team|call/i.test(t)&&s<5){say("Zaroor. Hamari team se yahan baat karein: WhatsApp 8318807084.","b");return}
+ if(s===1){if(/sell|bech/i.test(t)){say("Property bechne ke liye apni property ki jaankari WhatsApp par bhejein, hamari team aapko call karegi: 8318807084.","b");return}
+  if(/construct|build|nirman/i.test(t)){say("Construction ke liye plot size aur budget WhatsApp par bhejein: 8318807084.","b");return}
+  bot.type=parseType(t);bot.loc=parseLoc(t);var b=parseBud(t);if(b){bot.min=b[0];bot.max=b[1]}
+  bot.step=2;say("Aap Lucknow mein kis area mein dekh rahe hain? (jaise Gomti Nagar, Chinhat, Kisan Path)","b");qr(["Gomti Nagar","Chinhat","Kisan Path","Koi bhi"]);return}
+ if(s===2){bot.loc=parseLoc(t)||bot.loc;bot.type=parseType(t)||bot.type;bot.step=3;say("Bahut achha. Aapka budget kitna hai? (jaise 20 se 30 lakh)","b");qr(["Under 30 lakh","30-60 lakh","Above 1 crore","Koi bhi"]);return}
+ if(s===3){var bb=parseBud(t);if(/under|tak/i.test(t)&&bb){bb=[0,bb[1]]}if(/above|se upar/i.test(t)&&bb){bb=[bb[1],1e9]}if(bb){bot.min=bb[0];bot.max=bb[1]}
+  if(bot.type){showMatches()}else{bot.step=4;say("Kaunsi property chahiye?","b");qr(["Plot","House","Flat","Villa","Commercial"])}return}
+ if(s===4){bot.type=parseType(t);showMatches();return}
+ if(s===5){var m=t.match(/[6-9]\d{9}/);if(m){var nm=t.replace(m[0],"").trim()||"Chat visitor",r=saveLead({name:nm,mobile:m[0],want:(bot.type||"any")+" "+(bot.loc||""),budget:bot.max<1e9?bot.min+"-"+bot.max+" lakh":"",source:"Chatbot"});
+   say("Dhanyavaad "+nm+"! Aapki jaankari demo tracker mein save ho gayi. Hamari team aapse sampark karegi. Aap seedha WhatsApp bhi kar sakte hain: 8318807084.","b");bot.step=6}
+  else say("Mujhe 10 digit mobile number nahi mila. Kripya naam ke saath number likhein, ya WhatsApp karein: 8318807084.","b");return}
+ say("Is sawaal ka sahi jawab mere paas nahi hai, isliye main andaaza nahi lagaunga. Hamari team se WhatsApp par baat karein: 8318807084.","b")}
+$("chatOpen").onclick=function(){$("chat").classList.add("open");startBot();$("ci").focus()};
+$("chatClose").onclick=function(){$("chat").classList.remove("open")};
+$("cf").onsubmit=function(e){e.preventDefault();var v=$("ci").value.trim();if(!v)return;$("ci").value="";handle(v)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".ov.open").forEach(function(o){o.classList.remove("open")})});
+$("waFab").href=waLink("Namaste, I want property information in Lucknow.");
+applyLang();
+})();
+</script>
+</body>
+</html>
